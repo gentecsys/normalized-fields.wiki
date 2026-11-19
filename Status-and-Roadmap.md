@@ -33,15 +33,15 @@ NF is built in **work packages (WPs)** grouped into phases. An owner-approved **
 | Repeater row sorting (`nf_sort`, custom sorters) | [[Repeater Sorting]] |
 | Cleanup when WordPress deletes a post, term, user or comment | [[Concepts]] |
 | Core meta API interception (opt-in filter until standalone mode) | [[PHP API]] |
-| Query compiler: pivot tier, typed-table probes, same-row conditions, bitmasks (internal, no public API yet) | [[Query Builder]] |
+| Query compiler and planner: pivot tier, typed-table probes, same-row conditions, bitmasks, selectivity ordering, deferred joins | [[Query Builder#how-queries-compile]] |
+| `nf_query()` builder: `where`, `whereBetween`, `whereAny/All/None`, `whereRelated`, `whereRow`, `search`, `tax`, sorting, paging, cursors, `chunk()`, `posts()`, `terms()`, `users()`, `values()`, `wp_query()`, `count()`, `toSql()`, `explain()` | [[Query Builder]] |
 
 ### 🚧 Next up
 
 | WP | Feature |
 | --- | --- |
-| 3.1d | Query planner and `explain()` |
-| 3.2 | `nf_query()` builder, including `whereBetween()` |
-| 3.3 | `WP_Query` / `meta_query` translation and pagination parity |
+| 3.3a | `WP_Query` args translator (in review) |
+| 3.3b–d | `posts_pre_query` short-circuit, pagination parity, ACF relationship `LIKE` translation, DB-backed corpus |
 | 3.4 | Counting tier (`nf_count`, count cache, capped counts) |
 | 3.5 | Batched loading (20-card listing in ≤ 15 queries) |
 | 3.6 | Standalone ACF API (`get_field()` etc. with ACF deactivated) |
@@ -52,6 +52,7 @@ NF is built in **work packages (WPs)** grouped into phases. An owner-approved **
 
 - `wp nf port verify` compares **posts** only; terms, users, comments and options are ported but not yet verified.
 - Arrays stored in scalar fields are kept but are **not queryable**, and the pivot and archive skip them.
+- `nf_query()` returns results only for types that have a **pivot set**, and there's no public API or admin to set one up yet. Logged-out queries aren't guarded until WP 3.9: always set a `limit()`. See [[Query Builder#limits-today]].
 - There is **no admin UI** yet. Everything runs through WP-CLI and ACF's admin (bridge mode).
 - **Flexible content is not supported**, by design. The scan reports such fields, and their collection is not ported.
 - Series and Group raw meta keys (`rows_0_name`) are not intercepted by the meta API yet.

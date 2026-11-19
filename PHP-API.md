@@ -11,12 +11,12 @@ NF has two PHP surfaces:
 | --- | --- | --- |
 | `nf_db()` | ✅ | The backend adapter for NF tables |
 | `nf_register_row_sorter( $name, $args )` | ✅ | Register a custom Series row sorter ([[Repeater Sorting]]) |
-| `nf_query( $type )` | 🚧 WP 3.2 | The query builder ([[Query Builder]]) |
-| `nf_options( $page )` | 🚧 WP 3.2 | Read an options page: `nf_options( 'site-settings' )->get( 'banner' )` |
+| `nf_query( $type )` | ✅ | The query builder ([[Query Builder]]): `nf_query( 'event' )`, `nf_query( 'term:genre' )`, `nf_query( 'user' )` |
+| `nf_options( $page )` | 🚧 Not scheduled yet | Read an options page: `nf_options( 'site-settings' )->get( 'banner' )` |
 | `nf_register_bindable_attributes( $block, $attrs )` | 🚧 WP 4.11 | Make a custom block's attributes bindable to NF fields ([[REST API and Blocks]]) |
 | `nf_register_collection()` | 🚧 WP 4.5 | Register a collection in PHP (NF's equivalent of `acf_add_local_field_group()`) |
 
-`NF::query()` and `NF::options()` will remain as static aliases.
+`NF::query()` and `NF::options()` static aliases are planned with the ACF `NF` shim class (🚧 WP 3.6).
 
 ### `nf_db()`
 

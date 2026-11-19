@@ -42,11 +42,11 @@ To have no hard dependencies and one predictable job runner. Jobs run in 15-seco
 
 ### Will `WP_Query` with `meta_query` get faster?
 
-Yes, from WP 3.3: NF translates `meta_query`, `meta_key` and `orderby => meta_value` for its fields into pivot queries, with the same results and pagination. See [[WP_Query and Timber]].
+Yes, from WP 3.3 (in progress): NF translates `meta_query`, `meta_key` and `orderby => meta_value` for its fields into pivot queries, with the same results and pagination. See [[WP_Query and Timber]].
 
 ### Is there a `whereBetween()`?
 
-It's part of the query builder (WP 3.2): `->whereBetween( 'price', [ 10, 50 ] )`, inclusive at both ends, also inside `whereRow()`. See [[Query Builder#wherebetween]].
+Yes: `->whereBetween( 'price', [ 10, 50 ] )`, inclusive at both ends, also inside `whereRow()`. Dates must be absolute for now. See [[Query Builder#wherebetween]].
 
 ### Can bots overload my site through NF's REST API?
 
