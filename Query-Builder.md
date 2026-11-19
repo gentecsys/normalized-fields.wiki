@@ -222,7 +222,7 @@ $q->explain();
 
 ## Limits today
 
-- **Pivot sets need setting up.** A post type, taxonomy or user set is queryable once it has a pivot set and its fields have slots. There's no public API or admin screen for that yet (🚧 collection builder, Phase 4), and `nf_query()` returns no results for a type without a pivot set.
+- **Pivot sets need setting up.** A post type, taxonomy or user set is queryable once it has a pivot set and its fields have slots. NF doesn't create them yet (🚧 WP 3.0c–3.0d: automatic sets and slots, `wp nf pivot sync`), and `nf_query()` returns no results for a type without a pivot set.
 - **Anonymous requests aren't guarded yet.** The statement timeout and per-site limits for logged-out requests come with WP 3.9 ([[Security Model]]). Until then, always set a `limit()` on front-end queries that take URL input, and don't call `ids()` unbounded.
 - **Field names are resolved across collections.** If two collections use the same field name with different types, the first registered wins. Use distinct names for now.
 - `count()` with `after()` counts only the rows after the cursor.

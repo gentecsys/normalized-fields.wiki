@@ -40,6 +40,7 @@ NF is built in **work packages (WPs)** grouped into phases. An owner-approved **
 
 | WP | Feature |
 | --- | --- |
+| 3.0c, 3.0d | Pivot sets and slots set up by NF (`wp nf pivot sync`), and a pivot rebuild from the typed tables |
 | 3.3a | `WP_Query` args translator (in review) |
 | 3.3b–d | `posts_pre_query` short-circuit, pagination parity, ACF relationship `LIKE` translation, DB-backed corpus |
 | 3.4 | Counting tier (`nf_count`, count cache, capped counts) |
