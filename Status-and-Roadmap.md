@@ -49,7 +49,7 @@ NF is built in **work packages (WPs)** grouped into phases. An owner-approved **
 | 3.7 | Timber integration |
 | 3.9 | Public `nf/v1` REST API with anonymous-load controls |
 | 4.12 | AI abilities: read-only schema, query, fields and count abilities for logged-in users, with an opt-in write ability; no SQL from agents (planned, Phase 4) |
-| 4.13–4.16 | AI features on the WordPress AI Client, off by default: generate a field group from a description, fill fields from text or a PDF, bulk fill with dry run, budget and undo (planned, Phase 4) |
+| 4.13–4.16 | AI features on the WordPress AI Client, off by default: generate a field group from a prompt in the NF admin (refine it with follow-up prompts), fill fields from text or a PDF, bulk fill with dry run, budget and undo (planned, Phase 4) |
 
 ### Known limits today
 
