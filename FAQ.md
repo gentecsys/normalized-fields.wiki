@@ -2,11 +2,11 @@
 
 ### Can I use NF on a live site?
 
-Not yet. NF is under active development. Use it on staging copies; port and verify there. See [[Status and Roadmap]].
+Not yet. NF is under active development. Use it on staging copies; port and verify there. See [[Status]].
 
 ### Do I have to change my theme?
 
-No, by design. Themes keep calling `get_field()`, `have_rows()`, `the_sub_field()`, `acf_add_local_field_group()`, and Timber's `post.meta()`. Today ACF still serves those calls (bridge mode); from WP 3.6, NF serves them with ACF deactivated.
+No, by design. Themes keep calling `get_field()`, `have_rows()`, `the_sub_field()`, `acf_add_local_field_group()`, and Timber's `post.meta()`. Today ACF still serves those calls (bridge mode); standalone mode, where NF serves them with ACF deactivated, is not available yet.
 
 ### Does NF work with ACF PRO and Secure Custom Fields?
 
@@ -42,7 +42,7 @@ To have no hard dependencies and one predictable job runner. Jobs run in 15-seco
 
 ### Will `WP_Query` with `meta_query` get faster?
 
-Yes, from WP 3.3 (in progress): NF translates `meta_query`, `meta_key` and `orderby => meta_value` for its fields into pivot queries, with the same results and pagination. See [[WP_Query and Timber]].
+Not yet. When `WP_Query` integration lands, NF will translate `meta_query`, `meta_key` and `orderby => meta_value` for its fields into pivot queries, with the same results and pagination. See [[WP_Query and Timber]].
 
 ### Is there a `whereBetween()`?
 
@@ -62,8 +62,8 @@ Yes. NF's tables are per site, like core's meta tables. User fields will be netw
 
 ### PostgreSQL?
 
-Planned for Phase 5, as an optional remote backend for NF's tables. WordPress itself stays on MySQL.
+Not available. NF stores its tables in WordPress's MySQL or MariaDB database.
 
 ### Where's the admin UI?
 
-Phase 4: a React admin built on WordPress's own packages (DataViews, DataForm), a collection builder, Series editor and import wizard. Until then, ACF's admin is used in bridge mode.
+Not yet. Today ACF's admin is used in bridge mode.

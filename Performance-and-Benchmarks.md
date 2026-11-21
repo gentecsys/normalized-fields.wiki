@@ -39,15 +39,15 @@ The repeater filter reads 6.1M rows in both ACF variants and 204 in NF.
 - **Stock ACF scales linearly and badly:** 10× the data made every filter query about 11× slower.
 - **Index tuning fixes simple filters, not structural ones.** Repeater sub-fields still scan every `sessions_*` key, and serialized relationships still need `LIKE '%"123"%'`.
 - **NF's index seeks stay flat:** reverse relationships and repeater filters stay under 1 ms at both sizes.
-- **NF's remaining linear cost is counting**, which the counting tier (WP 3.4) removes: an archive total drops from 15.2 ms to 0.42 ms, facet counts from 21.1 ms to 2.1 ms, for 0.74 ms added per save.
+- **NF's remaining linear cost is counting** (archive totals and facet counts).
 - **Storage at 100k:** ACF's meta used 1,222 MB for 6.55M rows; all NF tables together, pivots included, 667 MB for 4.6M rows.
 - **Single-post reads barely change.** NF's case rests on listings, filters and Series.
 
-## Gate G1: spike benchmark on real ACF PRO
+## Spike benchmark on real ACF PRO
 
-At the end of Phase 1, the spike benchmark in CI and on a local LocalWP site compared NF's minimal pivot against ACF PRO's own queries on the 10k-post dataset: **9× to 77× faster**, with identical results. CI runs it on every pull request (`Spike benchmark (10k posts, ACF meta vs NF pivot)`).
+The spike benchmark in CI and on a local LocalWP site compared NF's minimal pivot against ACF PRO's own queries on the 10k-post dataset: **9× to 77× faster**, with identical results. CI runs it on every pull request (`Spike benchmark (10k posts, ACF meta vs NF pivot)`).
 
-## Gate G2: a real site
+## A real site
 
 Port and verify on a staging copy of a real client site:
 
@@ -64,20 +64,11 @@ For an `event` with 50 sessions × 15 sub-fields across 10,000 posts:
 
 | | ACF | NF |
 | --- | --- | --- |
-| Rows per post | 1,502 | 950 (normalized) / 51 (packed, planned) |
+| Rows per post | 1,502 | 950 (normalized) |
 | Listing of 20 posts | Primes **all** meta: ~30,000 rows, ~3 MB | Pivot only: 20 rows |
 | Save | ~3,000 queries | A few multi-row upserts in one transaction |
 | Move row 1 to the end | 750 value rewrites | 50 `row_order` updates, one statement |
 | "A session on Nov 3" | ~7.5M index entries scanned | Rollup prefilter, then only matching rows |
-
-## Phase 3 targets
-
-| Target | WP |
-| --- | --- |
-| 20-card listing in ≤ 15 queries | 3.5 |
-| Rollup counts equal live `COUNT(*)` in fuzz tests | 3.4 |
-| Benchmark gates in CI at 100k posts | 3.8 |
-| REST under k6 on a 1-CPU, no-cache rig at 100k and 1M posts | 3.9 |
 
 ## Running the benchmark yourself
 

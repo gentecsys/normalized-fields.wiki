@@ -1,1 +1,1 @@
-Normalized Fields · GPL v3 or later · Work in progress, not for production use · [Repository](https://github.com/gentecsys/normalized-fields) · [Design document](https://github.com/gentecsys/normalized-fields/blob/main/docs/design.md)
+Normalized Fields · GPL v3 or later · Work in progress, not for production use · [Repository](https://github.com/gentecsys/normalized-fields)

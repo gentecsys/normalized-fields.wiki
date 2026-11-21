@@ -1,6 +1,6 @@
 # Concepts
 
-How NF stores data, and why it's fast. The full reasoning is in the [design document](https://github.com/gentecsys/normalized-fields/blob/main/docs/design.md).
+How NF stores data, and why it's fast.
 
 ## The problem with `wp_postmeta`
 
@@ -143,7 +143,7 @@ When WordPress deletes a post, term, user or comment, by any route (admin, REST,
 
 ## Bridge and standalone modes
 
-| | Bridge mode ✅ | Standalone mode 🚧 WP 3.6 |
+| | Bridge mode ✅ | Standalone mode 🚧 Not available yet |
 | --- | --- | --- |
 | ACF | Active; renders the admin | Deactivated |
 | Writes | ACF writes `wp_postmeta`; NF mirrors each save into its tables | NF only |

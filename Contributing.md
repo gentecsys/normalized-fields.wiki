@@ -2,13 +2,9 @@
 
 ## How NF is built
 
-NF is built in **work packages (WPs)**, each with acceptance criteria in [`PLAN.md`](https://github.com/gentecsys/normalized-fields/blob/main/PLAN.md).
-
-- **One WP = one branch (`wp/<id>-<slug>`) = one pull request.**
-- Every PR gets a fresh-context review, CI, the differential suite against real ACF, and the benchmark gates.
-- **Contracts before code:** `contracts/` (API, REST, schema, backend) is frozen per phase. Changes are logged in [`DECISIONS.md`](https://github.com/gentecsys/normalized-fields/blob/main/DECISIONS.md).
-- Each WP leaves a report in `reports/WP-<id>.md`. Each phase ends with a gate report (`reports/gate-Gn.md`) that the owner approves.
-- Project conventions: [`CLAUDE.md`](https://github.com/gentecsys/normalized-fields/blob/main/CLAUDE.md).
+- **One change = one branch = one pull request.** Feature branches are named `wp/<id>-<slug>`.
+- Every PR gets a fresh-context review, CI, the differential suite against real ACF, and the benchmark checks.
+- Planning, design notes and decision records are kept privately by the maintainer. Propose changes in an issue or PR description.
 
 ## Repository layout
 
@@ -16,7 +12,7 @@ NF is built in **work packages (WPs)**, each with acceptance criteria in [`PLAN.
 normalized-fields.php   boot only: header, requirements, autoload, NF\Plugin::boot()
 src/
   Acf/          bridge (mirrors ACF writes), meta interceptor, type map
-  Backend/      backend adapter and SQL dialect (MySQL; PostgreSQL in Phase 5)
+  Backend/      backend adapter and SQL dialect (MySQL)
   Core/         requirements, background jobs
   Install/      schema, upgrader, migrations
   Migration/    ACF port: scan, copy, verify, jobs, WP-CLI
@@ -24,12 +20,10 @@ src/
   Query/        query spec and compiler
   Storage/      store, field map, archive, lifecycle, row sorting
   functions/    public procedural API (nf_*), thin wrappers only
-contracts/      frozen contracts: api.md, rest.md, schema.sql, backend.md, nf-json.schema.json
-docs/           design.md (design document), cron.md
+docs/           cron.md
 bench/          dataset generator and benchmark (dev only, `wp nf-bench`)
 tests/unit/     PHPUnit against the WordPress test suite
 tests/differential/   the same scenarios against real ACF/SCF and NF
-reports/        per-WP and gate reports
 bin/            install-wp-tests.sh, install-scf.sh, build-release.sh
 ```
 
@@ -124,5 +118,4 @@ Use `--start-id` to place the dataset in a free ID range, and `--force` to repla
 
 ## Writing docs
 
-- The design document is maintained outside the repo and copied into `docs/design.md`. Propose changes in an issue or PR description rather than editing it directly.
-- This wiki documents **what is on `main`**. Mark planned features 🚧 with their WP number, and update the page when the WP merges.
+- This wiki documents **what is on `main`**. Mark features that aren't on `main` yet as 🚧 Not available yet, without dates or work package numbers.

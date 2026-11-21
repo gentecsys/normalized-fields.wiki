@@ -65,7 +65,7 @@ Options: `nf_db_version`, `nf_offtype_fields` (autoloaded), and while relevant `
 
 Today NF runs **next to ACF PRO or Secure Custom Fields**. Keep ACF active: ACF renders the admin, and NF mirrors every save into its tables. Then port existing data and verify it. See [[Migrating from ACF]].
 
-Standalone mode (ACF deactivated) arrives with WP 3.6.
+Standalone mode (ACF deactivated) is not available yet.
 
 ## Cron
 
@@ -85,7 +85,6 @@ Until the upgrade runs, NF stops writing to its tables. See [[Schema Upgrades]].
 
 - NF's tables are per site (`wp_2_nf_*`), as core's meta tables are.
 - Run `wp nf upgrade` for each site (`--url=`).
-- Planned: user fields in network-level tables, so a user's value is shared across sites, as ACF's `wp_usermeta` is.
 
 ## Deactivating and uninstalling
 

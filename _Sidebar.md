@@ -1,7 +1,7 @@
 **[[Home]]**
 
 **Getting started**
-- [[Status and Roadmap]]
+- [[Status]]
 - [[Installation and Requirements]]
 - [[Concepts]]
 - [[FAQ]]

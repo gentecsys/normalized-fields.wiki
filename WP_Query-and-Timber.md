@@ -1,6 +1,6 @@
 # WP_Query and Timber
 
-> **Status:** 🚧 `WP_Query` integration is WP 3.3 (3.3a, the args translator, is in review; nothing is hooked into `WP_Query` yet). `nf_query()->wp_query()` already returns a real `WP_Query` ([[Query Builder]]). The batched loader is WP 3.5 and Timber WP 3.7. Today, in bridge mode, `WP_Query` runs on `wp_postmeta` as usual.
+> **Status:** 🚧 `WP_Query` integration, the batched loader and Timber integration are not available yet; nothing is hooked into `WP_Query`. `nf_query()->wp_query()` already returns a real `WP_Query` ([[Query Builder]]). Today, in bridge mode, `WP_Query` runs on `wp_postmeta` as usual.
 
 Existing theme code gets NF's speed without changes: the same compiler that powers [[Query Builder]] sits behind `WP_Query`.
 

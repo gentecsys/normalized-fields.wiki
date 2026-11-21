@@ -1,6 +1,6 @@
 # WP-CLI Commands
 
-Every command below is ✅ available on `main`. WP-CLI is optional for running NF but is the only interface for porting until the admin screens arrive (Phase 4).
+Every command below is ✅ available on `main`. WP-CLI is optional for running NF but is the only interface for porting today.
 
 | Command | Purpose |
 | --- | --- |
@@ -133,7 +133,7 @@ wp nf job status <job-id>
 # Error after 3 attempt(s): <message>
 ```
 
-Jobs started from the admin (Phase 4) run on WP-Cron; check what's queued with:
+Jobs run on WP-Cron; check what's queued with:
 
 ```bash
 wp cron event list --hook=nf_run_job
@@ -142,11 +142,3 @@ wp cron event list --hook=nf_run_job
 ## Bench and development commands
 
 The benchmark plugin in `bench/` adds `wp nf-bench` for generating datasets and running the spike benchmark. It is for development only and is not shipped in the release zip. See [[Contributing]].
-
-## Planned commands 🚧
-
-| Command | WP |
-| --- | --- |
-| `wp nf schema import <file> [--dry-run]`, `wp nf schema export --format=nf\|acf\|php` | 4.5 |
-| `wp nf purge` (values of retired fields) | 4.2 |
-| Backfill, rollback, fields sync (mirroring the Tools screen) | 4.4 |

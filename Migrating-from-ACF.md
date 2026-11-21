@@ -3,7 +3,7 @@
 NF is built so an ACF site can move to it **without changing theme code**, one verified step at a time. `wp_postmeta` stays the source of truth until NF's copy has been verified against it.
 
 > **Today (✅):** bridge mode, then porting and verifying with WP-CLI.
-> **Later (🚧 Phase 4):** a guided **Import from ACF** screen, a switch to standalone mode, and optional cleanup of ACF's rows.
+> **Not available yet:** an admin screen for importing, standalone mode, and cleanup of ACF's rows.
 
 ## The path
 
@@ -14,8 +14,8 @@ NF is built so an ACF site can move to it **without changing theme code**, one v
 | 3. Port | Copy existing values into NF in resumable batches | ✅ `wp nf port run`, `port_objects` job |
 | 4. Verify | Load every post through ACF and NF and compare values | ✅ `wp nf port verify` (posts) |
 | 5. Read from NF | Front end and queries use NF; meta is still written | 🚧 |
-| 6. Standalone | ACF deactivated; NF serves `get_field()` and the admin | 🚧 WP 3.6 / Phase 4 |
-| 7. Cleanup (optional) | Remove ported ACF rows after a backup | 🚧 Phase 4 |
+| 6. Standalone | ACF deactivated; NF serves `get_field()` and the admin | 🚧 Not available yet |
+| 7. Cleanup (optional) | Remove ported ACF rows after a backup | 🚧 Not available yet |
 
 You can stop or roll back at any step before cleanup: ACF's data is never modified by NF.
 
@@ -86,7 +86,7 @@ wp nf job run port_objects --args='{"kind":"option"}'
 - Comments of every status are included.
 - Options pages are ported in one step.
 
-Until the admin screens arrive (Phase 4), porting needs WP-CLI. On hosts without a shell, Terminus or similar tools can run the same commands (`terminus wp site.env -- nf port run --post-type=event`).
+Porting needs WP-CLI today. On hosts without a shell, Terminus or similar tools can run the same commands (`terminus wp site.env -- nf port run --post-type=event`).
 
 ## 4. Verify
 
@@ -131,13 +131,6 @@ Gate G2 used exactly this on a staging copy of a real client site: 20 post types
 | Item | Why | What to do |
 | --- | --- | --- |
 | Flexible content fields | Not supported by design; blocks cover that pattern | The whole field group is skipped. Rebuild that layout with blocks |
-| Third-party field types | No adapter yet | Stored raw in `nf_json`; their admin UIs need an NF adapter (Phase 4) |
+| Third-party field types | No adapter yet | Stored raw in `nf_json`; their admin UIs need an NF adapter (not available yet) |
 | Orphaned meta (fields that no longer exist) | Nothing to map it to | Counted for the report; left in `wp_postmeta` |
-| Code that runs raw SQL on `wp_postmeta` | Can't be intercepted | Found by the compatibility scan (Phase 4); rewrite to use `get_field()` or the query builder |
-
-## Planned: the rest of the path
-
-- **Import from ACF screen (WP 4.4):** the same scan, port and verify with a progress bar and a re-port button per mismatch. Also ports ACF-managed post types, taxonomies and options pages, so they survive ACF's deactivation.
-- **Schema import and export (WP 4.5):** read `acf-json` folders, ACF Tools → Export JSON and `acf_add_local_field_group()` registrations; write NF JSON (a superset of ACF JSON) or ACF JSON back. CLI: `wp nf schema import file.json --dry-run`, `wp nf schema export --format=acf`.
-- **Cleanup levels:** keep everything; remove ported ACF values; or remove everything ACF. NF writes a restorable JSON backup of every row first, and **Undo** restores it and returns to bridge mode.
-- **Compatibility scanner:** lists active plugins with known integrations, and theme or plugin code that queries `postmeta` directly or checks `class_exists( 'ACF' )`.
+| Code that runs raw SQL on `wp_postmeta` | Can't be intercepted | Rewrite to use `get_field()` or the query builder |

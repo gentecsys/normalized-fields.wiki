@@ -7,9 +7,9 @@ Series (repeater) rows can be ordered alphabetically by a sub-field, by a date s
 | Sort engine: modes, keys, compare modes, empty values, stable ties | ✅ |
 | `nf_register_row_sorter()` and the `nf/repeater/sort_rows` filter, `nf/repeater/sorted` action | ✅ |
 | Rules set in PHP through the sorter service | ✅ |
-| `nf_sort` read from the field's settings / ACF JSON | 🚧 With the collection builder (Phase 4) |
-| Sort menu and "Row order" settings in the admin | 🚧 WP 4.3 |
-| Per-call sort in `get_field()` and Timber's `post.meta()` | 🚧 WP 3.6 / 3.7 |
+| `nf_sort` read from the field's settings / ACF JSON | 🚧 Not available yet |
+| Sort menu and "Row order" settings in the admin | 🚧 Not available yet |
+| Per-call sort in `get_field()` and Timber's `post.meta()` | 🚧 Not available yet |
 | Re-sort when a linked post's date changes | 🚧 |
 
 ## The rule
@@ -130,9 +130,3 @@ add_action( 'nf/repeater/sorted', function ( array $field, int $object_id, array
 ```
 
 `$sort` holds `mode`, `by`, `order`, `compare` and `empty`. `$field` holds the Series `key`. `usort()` is stable on PHP 8+, so equal rows keep the rule's order.
-
-## Planned admin
-
-- A **Sort** menu in the Series toolbar: A–Z / Z–A per text sub-field, Oldest / Newest per date or linked post, and registered sorters, with an undo snackbar.
-- With `on_save`, the toolbar shows the active rule, drag handles are hidden, and new rows drop into their sorted position.
-- JS sorters register through `@wordpress/hooks` (`nf.repeater.sortOptions`). The server always re-applies the PHP comparator on save.

@@ -24,7 +24,7 @@ NF's own hooks use the `nf/` namespace, like ACF's `acf/`. ACF's hooks are cover
 
 | Filter | Value | Default | Purpose |
 | --- | --- | --- | --- |
-| `nf/meta/intercept` | `bool` | `false` | Answer the core meta API for NF fields. Becomes the default in standalone mode (WP 3.6) |
+| `nf/meta/intercept` | `bool` | `false` | Answer the core meta API for NF fields. Will become the default in standalone mode (not available yet) |
 | `nf/jobs/budget` | `int` seconds | `15` | Time budget per job slice |
 | `nf/repeater/sort_rows` | `array $rows`, plus `array $field`, `int $object_id`, `array $sort` | sorted rows | Change or replace any Series sort |
 
@@ -78,28 +78,10 @@ add_action( 'nf_loaded', function () {
 } );
 ```
 
-## Planned 🚧
-
-From the design document. Names may still change.
-
-| Hook | Type | WP | Purpose |
-| --- | --- | --- | --- |
-| `nf/count_cache/ttl` | filter | 3.4 | Lifetime of count-cache rows (default one day) |
-| `nf/query/timeout` | action | 3.9 | An anonymous front-end `nf_query()` hit the statement timeout |
-| `nf/debug/n_plus_one` | action | 3.5 | A field was loaded one object at a time more than five times in a request |
-| `nf/rest/cold_slots` | filter | 3.9 | Concurrent cold-query slots for anonymous REST (2 counts, 4 lists) |
-| `nf/rest/statement_timeout_ms` | filter | 3.9 | Statement timeout for cold anonymous queries (250 ms) |
-| `nf/rest/cost_budget` | filter | 3.9 | Per-IP-prefix budget for cold anonymous queries |
-| `nf/rest/ipv6_prefix` | filter | 3.9 | Prefix length for IPv6 rate limiting |
-| `nf/rest/max_keyspace`, `nf/rest/max_values` | filter | 3.9 | Limits on anonymous query profiles |
-| `nf/forms/guest_rate_limit` | filter | 4.7 | Guest form submissions per IP per minute (5) |
-| `nf/bindings/attributes` | filter | 4.11 | Attributes offered for one field in the Block Bindings UI |
-| `nf.repeater.sortOptions` | JS filter (`@wordpress/hooks`) | 4.3 | Add sort options to the Series toolbar |
-
 ## ACF hooks
 
-In bridge mode, ACF fires its own hooks. In standalone mode (WP 3.6), NF fires the same hooks at the same points with the same arguments, including the `/name=`, `/key=` and `/type=` variants. Highest priority:
+In bridge mode, ACF fires its own hooks. In standalone mode (not available yet), NF will fire the same hooks at the same points with the same arguments, including the `/name=`, `/key=` and `/type=` variants. Highest priority:
 
 `acf/init`, `acf/include_fields`, `acf/load_field`, `acf/prepare_field`, `acf/update_field`, `acf/load_value`, `acf/format_value`, `acf/update_value`, `acf/validate_value`, `acf/save_post`, `acf/pre_load_metadata`, `acf/pre_update_metadata`, `acf/pre_delete_metadata`, `acf/settings/*`.
 
-The full ranked list is in [`contracts/api.md`](https://github.com/gentecsys/normalized-fields/blob/main/contracts/api.md#hooks).
+

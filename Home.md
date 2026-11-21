@@ -3,7 +3,7 @@
 **Normalized Fields** is a GPL WordPress plugin that replaces Advanced Custom Fields (ACF). Themes keep calling `get_field()`, `have_rows()` and `acf_add_local_field_group()` as before. The difference is storage: NF keeps field values in a fixed set of **typed, pivot and lookup tables** instead of `wp_postmeta`, so filtering, sorting, repeater queries and reverse relationships become index seeks instead of full scans.
 
 > [!WARNING]
-> **Work in progress.** NF is under active development and is **not ready for production sites**. Pages in this wiki mark each feature as **✅ Available** (merged on `main` and tested) or **🚧 Planned** (designed, with the work package that will build it). Code examples for planned features show the intended API, which may still change.
+> **Work in progress.** NF is under active development and is **not ready for production sites**. Pages in this wiki mark each feature as **✅ Available** (merged on `main` and tested) or **🚧 Not available yet**. Only what is on `main` is documented.
 
 ## Why NF
 
@@ -24,7 +24,7 @@ Full numbers: [[Performance and Benchmarks]].
 
 | If you want to… | Read |
 | --- | --- |
-| Know what works today | [[Status and Roadmap]] |
+| Know what works today | [[Status]] |
 | Install NF on a test site | [[Installation and Requirements]] |
 | Understand how data is stored | [[Concepts]] |
 | Move an ACF site's data into NF | [[Migrating from ACF]] |
@@ -51,7 +51,4 @@ Full numbers: [[Performance and Benchmarks]].
 ## Links
 
 - Repository: [gentecsys/normalized-fields](https://github.com/gentecsys/normalized-fields)
-- Design document: [`docs/design.md`](https://github.com/gentecsys/normalized-fields/blob/main/docs/design.md)
-- Build status board: [`PLAN.md`](https://github.com/gentecsys/normalized-fields/blob/main/PLAN.md)
-- Decisions: [`DECISIONS.md`](https://github.com/gentecsys/normalized-fields/blob/main/DECISIONS.md)
 - Licence: GPL v3 or later

@@ -13,18 +13,17 @@ NF has two PHP surfaces:
 | `nf_register_row_sorter( $name, $args )` | ✅ | Register a custom Series row sorter ([[Repeater Sorting]]) |
 | `nf_query( $type )` | ✅ | The query builder ([[Query Builder]]): `nf_query( 'event' )`, `nf_query( 'term:genre' )`, `nf_query( 'user' )` |
 | `nf_options( $page )` | 🚧 Not scheduled yet | Read an options page: `nf_options( 'site-settings' )->get( 'banner' )` |
-| `nf_register_bindable_attributes( $block, $attrs )` | 🚧 WP 4.11 | Make a custom block's attributes bindable to NF fields ([[REST API and Blocks]]) |
-| `nf_register_collection()` | 🚧 WP 4.5 | Register a collection in PHP (NF's equivalent of `acf_add_local_field_group()`) |
+| `nf_register_bindable_attributes( $block, $attrs )` | 🚧 Not available yet | Make a custom block's attributes bindable to NF fields ([[REST API and Blocks]]) |
+| `nf_register_collection()` | 🚧 Not available yet | Register a collection in PHP (NF's equivalent of `acf_add_local_field_group()`) |
 
-`NF::query()` and `NF::options()` static aliases are planned with the ACF `NF` shim class (🚧 WP 3.6).
+`NF::query()` and `NF::options()` static aliases are not available yet.
 
 ### `nf_db()`
 
-Returns `NF\Backend\BackendInterface`, the single seam all NF SQL goes through. It's MySQL today; PostgreSQL is planned in Phase 5. It quotes table names for the active backend and site, so use it rather than `$wpdb` when you read NF tables directly:
+Returns `NF\Backend\BackendInterface`, the single seam all NF SQL goes through. It quotes table names for the active backend and site, so use it rather than `$wpdb` when you read NF tables directly:
 
 ```php
 $db = nf_db();
-// See contracts/backend.md for the full interface.
 ```
 
 Reading NF tables directly is supported for reporting, but the table layout is internal until 1.0. Prefer `get_field()` or, later, `nf_query()`.
@@ -62,9 +61,9 @@ delete_field( 'price', $post_id );               // NF deletes its row too
 
 Arrays that an importer writes with `update_post_meta()` into a text field are kept and read back unchanged ([[Concepts#arrays-in-scalar-fields]]).
 
-### In standalone mode 🚧 WP 3.6
+### In standalone mode 🚧 Not available yet
 
-With ACF deactivated, NF defines the ACF functions itself, each behind `function_exists()`. The contract ([`contracts/api.md`](https://github.com/gentecsys/normalized-fields/blob/main/contracts/api.md)) lists every ACF function by priority:
+With ACF deactivated, NF defines the ACF functions itself, each behind `function_exists()`. It will cover ACF's functions, starting with:
 
 | Priority | Count | Meaning |
 | --- | --- | --- |
@@ -113,7 +112,7 @@ NF can answer `get_post_meta()`, `update_post_meta()`, `add_post_meta()` and `de
 | Top-level scalar and multi-valued fields | ✅ behind a filter (below) |
 | `get_post_meta( $id )` with no key: NF merges its keys in ACF's raw format | ✅ |
 | Series and Group raw keys (`sessions_0_room`) | 🚧 Fall through to core for now |
-| On by default in standalone mode | 🚧 WP 3.6 |
+| On by default in standalone mode | 🚧 Not available yet |
 
 It's off until standalone mode lands, because with ACF active the bridge already mirrors ACF's meta writes. To try it on a test site with ACF deactivated:
 

@@ -1,6 +1,6 @@
 # Query Builder
 
-> **Status:** ✅ `nf_query()` is on `main` (WP 3.1–3.2): conditions, `whereBetween()`, `whereRow()`, sorting, paging, cursors, `chunk()`, `ids()`, `posts()`, `terms()`, `users()`, `values()`, `wp_query()`, `count()`, `toSql()` and `explain()`. Items marked 🚧 below are still planned. NF isn't ready for production yet: read [Limits today](#limits-today) before using it.
+> **Status:** ✅ `nf_query()` is on `main`: conditions, `whereBetween()`, `whereRow()`, sorting, paging, cursors, `chunk()`, `ids()`, `posts()`, `terms()`, `users()`, `values()`, `wp_query()`, `count()`, `toSql()` and `explain()`. Items marked 🚧 below are not available yet. NF isn't ready for production yet: read [Limits today](#limits-today) before using it.
 
 `nf_query()` is a fluent builder, **not an ORM**. It compiles conditions to one statement on the pivot (plus probes into typed tables where needed) and hands the matching IDs back to WordPress. Results are native `WP_Post`, `WP_Term` or `WP_User` objects, so template tags, the loop, Timber and other plugins' hooks keep working.
 
@@ -63,7 +63,7 @@ nf_query( 'event' )
 - Compiles to SQL `BETWEEN ? AND ?`, so `min` and `max` are both included. For a half-open range (`>= a AND < b`), use two `where()` calls.
 - On a multi-valued field it matches when **any** value is in range, like the other operators.
 - Anything other than exactly two values throws `InvalidArgumentException`.
-- Dates must be absolute (`2026-11-03`, `2026-11-03 18:00`). Relative values like `'today'` or `'+30 days'` throw `UnsupportedQueryException`; pass `wp_date( 'Y-m-d' )` instead. 🚧 Relative dates are planned.
+- Dates must be absolute (`2026-11-03`, `2026-11-03 18:00`). Relative values like `'today'` or `'+30 days'` throw `UnsupportedQueryException`; pass `wp_date( 'Y-m-d' )` instead.
 
 ## Sorting and paging
 
@@ -71,7 +71,7 @@ nf_query( 'event' )
 | --- | --- |
 | `orderBy( $field, $dir = 'ASC' )` | Repeatable. A slotted field, or a core column: `date`, `modified`, `author`, `parent`, `menu_order`, `ID`. The object ID is always the final tie-break |
 | `limit( $n )`, `offset( $n )` | |
-| `paginate( $per_page, $page = 1, $count = 'exact' )` | Sets limit and offset. `$count` is `exact`, `capped` or `none`; `capped` currently counts exactly (🚧 WP 3.4) |
+| `paginate( $per_page, $page = 1, $count = 'exact' )` | Sets limit and offset. `$count` is `exact`, `capped` or `none`; `capped` currently counts exactly |
 | `after( $cursor )`, `cursor( $id )` | Keyset ("seek") pagination for load-more and infinite scroll. `cursor( $id )` returns an opaque, URL-safe string for a row; can't be combined with `offset` |
 | `chunk( $size, $callback )` | Walks every match by cursor in constant memory; the callback gets native objects; return `false` to stop. Returns the number of rows visited |
 | `orderByRow( $series, $sub )` | 🚧 Not yet |
@@ -100,9 +100,9 @@ $next = $ids ? $q->cursor( end( $ids ) ) : null;
 | `->values( [ 'start_date', 'price' ] )` | `array[]` | One row per match: `id` plus the fields, typed as stored (multi-valued fields as lists, missing values as `null` or `[]`). No `WP_Post` is built |
 | `->count()` | `int` | Live count of all matches (ignores limit and offset) |
 | `->toSql()`, `->explain()` | `string`, `array` | The compiled SQL, and the plan plus the database's own `EXPLAIN` |
-| `->with( [ … ] )` | | 🚧 WP 3.5 (batched loading) |
-| `->timber()` | | 🚧 WP 3.7 |
-| `->facets( [ … ] )` | | 🚧 WP 3.4 (counting tier) |
+| `->with( [ … ] )` | | 🚧 Not available yet |
+| `->timber()` | | 🚧 Not available yet |
+| `->facets( [ … ] )` | | 🚧 Not available yet |
 
 `values()` returns stored values, not ACF-formatted ones: dates as `Y-m-d H:i:s`, numbers from the decimal table as strings (`'25.0000000000'`), an image field as an attachment ID. It doesn't take core columns like `title` or dotted paths like `venue.title` yet (🚧). Arrays stored in scalar fields come back as `null`.
 
@@ -218,15 +218,15 @@ $q->explain();
 | `search()`, `tax()` | Resolved by core first, then an `ID IN (…)` condition (up to 1,000 IDs; more throws `UnsupportedQueryException` for now) |
 | Offsets over 1,000 rows | Deferred join: IDs from the index first, then the page |
 
-**Planner (WP 3.1d).** With field statistics (`row_count`, `distinct_count` in `nf_fields`), conditions run most selective first. A slot condition that matches 5% of the set or less drives the query with `FORCE INDEX`; otherwise, with a `LIMIT` and one sort key, the sort column's index drives and the scan stops at the limit. Statistics aren't maintained yet, so today the database's own optimizer usually picks the index. Check with `explain()`.
+**Planner.** With field statistics (`row_count`, `distinct_count` in `nf_fields`), conditions run most selective first. A slot condition that matches 5% of the set or less drives the query with `FORCE INDEX`; otherwise, with a `LIMIT` and one sort key, the sort column's index drives and the scan stops at the limit. Statistics aren't maintained yet, so today the database's own optimizer usually picks the index. Check with `explain()`.
 
 ## Limits today
 
-- **Pivot sets need setting up.** A post type, taxonomy or user set is queryable once it has a pivot set and its fields have slots. NF doesn't create them yet (🚧 WP 3.0c–3.0d: automatic sets and slots, `wp nf pivot sync`), and `nf_query()` returns no results for a type without a pivot set.
-- **Anonymous requests aren't guarded yet.** The statement timeout and per-site limits for logged-out requests come with WP 3.9 ([[Security Model]]). Until then, always set a `limit()` on front-end queries that take URL input, and don't call `ids()` unbounded.
+- **Pivot sets need setting up.** A post type, taxonomy or user set is queryable once it has a pivot set and its fields have slots. `nf_query()` returns no results for a type without a pivot set. Automatic sets and slots (`wp nf pivot sync`) are being added and will be documented once verified.
+- **Anonymous requests aren't guarded yet.** The statement timeout and per-site limits for logged-out requests are not available yet ([[Security Model]]). Until then, always set a `limit()` on front-end queries that take URL input, and don't call `ids()` unbounded.
 - **Field names are resolved across collections.** If two collections use the same field name with different types, the first registered wins. Use distinct names for now.
 - `count()` with `after()` counts only the rows after the cursor.
 - `search()` and `tax()` are re-resolved for every chunk in `chunk()`.
-- There's no `NF::query()` alias yet (🚧 WP 3.6).
+- There's no `NF::query()` alias yet.
 
-Existing `WP_Query` and `meta_query` calls aren't routed through NF yet: that's WP 3.3, and its first part (the argument translator) is in review. See [[WP_Query and Timber]].
+Existing `WP_Query` and `meta_query` calls aren't routed through NF yet. See [[WP_Query and Timber]].

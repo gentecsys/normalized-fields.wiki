@@ -7,14 +7,14 @@ Performance and security are NF's top priorities. A field plugin with a public q
 | Rule | Status |
 | --- | --- |
 | **Anonymous reads never write.** A GET or HEAD from a logged-out visitor never writes to any NF table, directly or by queuing a job | ✅ Holds for everything built; enforced by tests in each new area |
-| **No anonymous field writes over REST.** No route saves field values for a logged-out request, including `/wp/v2/comments` with `rest_allow_anonymous_comments` on | 🚧 WP 3.9 |
+| **No anonymous field writes over REST.** No route saves field values for a logged-out request, including `/wp/v2/comments` with `rest_allow_anonymous_comments` on | 🚧 Not available yet |
 | **Comment fields** save only after WordPress accepted the comment (`comment_post`), so "Allow comments", login-to-comment, flood protection and the disallowed list apply first. Nothing is saved for spam or rejected comments | 🚧 |
-| **Guest forms** are refused unless `nf_allow_guest_forms` is on (off by default). When on: only fields the form rendered (signed list), NF validation and nonce, 5 submissions per IP per minute | 🚧 WP 4.7 |
+| **Guest forms** are refused unless `nf_allow_guest_forms` is on (off by default). When on: only fields the form rendered (signed list), NF validation and nonce, 5 submissions per IP per minute | 🚧 Not available yet |
 | **Schema upgrades are manual.** Only activation, the admin button (nonce + `activate_plugins`) or `wp nf upgrade` run them | ✅ |
 | **Cron is not a trusted context.** `wp-cron.php` is public, so cron never runs upgrades and can't start jobs; it only runs slices of jobs an admin or WP-CLI queued | ✅ |
 | **Writes blocked while the schema is behind**, instead of guessing at tables that may not exist | ✅ |
-| **Field exposure is opt-in.** `show_in_rest` and `rest_filterable` are off by default, and a field can't be filtered on unless it is filterable, so filters can't leak values | 🚧 WP 3.9 |
-| **Visibility matches core.** Anonymous requests see `publish` only; other statuses need core's capabilities; password-protected posts return no field values without the password | 🚧 WP 3.3 / 3.9 |
+| **Field exposure is opt-in.** `show_in_rest` and `rest_filterable` are off by default, and a field can't be filtered on unless it is filterable, so filters can't leak values | 🚧 Not available yet |
+| **Visibility matches core.** Anonymous requests see `publish` only; other statuses need core's capabilities; password-protected posts return no field values without the password | 🚧 Not available yet |
 
 ## Why "anonymous reads never write"
 
@@ -53,7 +53,6 @@ With a WAF, keep all of the above and add rate rules for both `/wp-json/nf/` and
 - **NF never modifies ACF's data.** In bridge mode, `wp_postmeta` stays the source of truth; NF's tables are a copy until you switch.
 - **Uninstall never drops field data.**
 - **Derived tables are rebuildable:** the pivot, row pivot and dictionary can be rebuilt from the typed tables at any time, so a sync bug costs a rebuild, not data.
-- **Planned cleanup of ACF rows** writes a restorable JSON backup of every row first, and runs only after verify reports zero mismatches.
 
 ## SQL
 
