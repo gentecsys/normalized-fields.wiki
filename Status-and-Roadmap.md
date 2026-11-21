@@ -10,7 +10,7 @@ NF is built in **work packages (WPs)** grouped into phases. An owner-approved **
 | 1. Spike | Store (scalar, repeater, relationship), ACF bridge, minimal pivot, translated queries, spike benchmark | ✅ Done; **gate G1 passed** (9–77× faster than ACF PRO on the bench) |
 | 2. Storage engine | Full field-type map, dictionary, bitmask slots, row pivot and rollups, rebuild job, revisions archive, meta API interception, background jobs, ACF port (scan, run, verify), repeater sorting, manual schema upgrades | ✅ Done; **gate G2 passed**: zero mismatches on a staging copy of a real client site (7,470 posts, 127,684 values) |
 | 3. Query layer, loading, ACF API, Timber | Query compiler and planner, `nf_query()` builder, `WP_Query` integration, counting tier, batched loading, standalone ACF API, Timber, public REST API | 🚧 In progress |
-| 4. Admin and release | React admin, collection builder, edit forms, import wizard, schema import/export, ACF Blocks and forms, third-party adapters, Block Bindings and Query Loop, AI abilities for agents (WordPress Abilities API, usable over MCP), hardening, docs | 🚧 Planned |
+| 4. Admin and release | React admin, collection builder, edit forms, import wizard, schema import/export, ACF Blocks and forms, third-party adapters, Block Bindings and Query Loop, AI abilities for agents (WordPress Abilities API, usable over MCP), AI-assisted field groups, field filling from text or PDF and bulk fill (WordPress AI Client, opt-in), hardening, docs | 🚧 Planned |
 | 5. Remote PostgreSQL backend | Optional PostgreSQL storage for NF tables | 🚧 Planned |
 
 ## Feature status
@@ -49,6 +49,7 @@ NF is built in **work packages (WPs)** grouped into phases. An owner-approved **
 | 3.7 | Timber integration |
 | 3.9 | Public `nf/v1` REST API with anonymous-load controls |
 | 4.12 | AI abilities: read-only schema, query, fields and count abilities for logged-in users, with an opt-in write ability; no SQL from agents (planned, Phase 4) |
+| 4.13–4.16 | AI features on the WordPress AI Client, off by default: generate a field group from a description, fill fields from text or a PDF, bulk fill with dry run, budget and undo (planned, Phase 4) |
 
 ### Known limits today
 
