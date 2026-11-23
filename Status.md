@@ -22,6 +22,7 @@ What NF can do on `main` today. NF is under active development and is **not read
 | Core meta API interception (opt-in filter until standalone mode) | [[PHP API]] |
 | Query compiler and planner: pivot tier, typed-table probes, same-row conditions, bitmasks, selectivity ordering, deferred joins | [[Query Builder#how-queries-compile]] |
 | `nf_query()` builder: `where`, `whereBetween`, `whereAny/All/None`, `whereRelated`, `whereRow`, `search`, `tax`, sorting, paging, cursors, `chunk()`, `posts()`, `terms()`, `users()`, `values()`, `wp_query()`, `count()`, `toSql()`, `explain()` | [[Query Builder]] |
+| `WP_Query` on NF fields: full short-circuit and mixed queries through `post__in` (opt-in filter, experimental) | [[WP_Query and Timber]] |
 
 ## Known limits today
 

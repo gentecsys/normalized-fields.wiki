@@ -18,6 +18,7 @@ NF's own hooks use the `nf/` namespace, like ACF's `acf/`. ACF's hooks are cover
 | `nf/jobs/blocked` | `string $job_id` | A job can't run until the schema upgrade |
 | `nf/jobs/done` | `string $job_id` | A job finished |
 | `nf/jobs/failed` | `string $job_id`, `string $error` | A job failed 3 times in a row and stopped |
+| `nf/hybrid/failed` | `string $reason`, `WP_Query $query` | A `WP_Query` on NF fields returned no rows because NF couldn't answer it exactly ([[WP_Query and Timber]]) |
 | `nf/repeater/sorted` | `array $field` (`key`), `int $object_id`, `int[] $new_order` (row IDs) | Series rows were re-sorted and stored |
 
 ### Filters
@@ -25,6 +26,8 @@ NF's own hooks use the `nf/` namespace, like ACF's `acf/`. ACF's hooks are cover
 | Filter | Value | Default | Purpose |
 | --- | --- | --- | --- |
 | `nf/meta/intercept` | `bool` | `false` | Answer the core meta API for NF fields. Will become the default in standalone mode (not available yet) |
+| `nf/query/short_circuit` | `bool` | `false` | Let NF answer `WP_Query` calls on its fields. Read on `plugins_loaded`: add it from a must-use plugin ([[WP_Query and Timber]]) |
+| `nf/hybrid/id_cap` | `int` | `5000` | Most IDs NF hands core as `post__in` for a mixed query before switching to its large-list paths |
 | `nf/jobs/budget` | `int` seconds | `15` | Time budget per job slice |
 | `nf/repeater/sort_rows` | `array $rows`, plus `array $field`, `int $object_id`, `array $sort` | sorted rows | Change or replace any Series sort |
 

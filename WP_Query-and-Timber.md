@@ -1,6 +1,19 @@
 # WP_Query and Timber
 
-> **Status:** 🚧 `WP_Query` integration, the batched loader and Timber integration are not available yet; nothing is hooked into `WP_Query`. `nf_query()->wp_query()` already returns a real `WP_Query` ([[Query Builder]]). Today, in bridge mode, `WP_Query` runs on `wp_postmeta` as usual.
+> **Status:** `WP_Query` integration is **opt-in and experimental**. Turn it on from a must-use plugin (NF reads the filter on `plugins_loaded`, so a theme's `functions.php` is too late):
+>
+> ```php
+> add_filter( 'nf/query/short_circuit', '__return_true' );
+> ```
+>
+> When it's on:
+> - ✅ **Full short-circuit:** a query NF can answer completely (one post type, NF field conditions and ordering, paging) is answered from NF's tables; `found_posts` and `max_num_pages` work as in core.
+> - ✅ **Mixed queries:** when NF fields are combined with conditions NF doesn't own, NF resolves its own conditions to post IDs and hands core a `post__in` list. Core never reads NF fields from `wp_postmeta`.
+> - ✅ **Large lists:** above 5,000 IDs (`nf/hybrid/id_cap`), NF starts from the smaller side, or pages its own sorted list, with the same statuses core would return for the current user.
+> - ✅ **No wrong rows:** when NF can't answer exactly, the query returns no rows. `nf/hybrid/failed` fires, and with `WP_DEBUG` a `_doing_it_wrong` notice gives the reason.
+> - 🚧 Not available yet: queries over several post types or `'any'`, the single-join mode, the batched loader and Timber integration. A mixed query where both sides exceed the cap is answered only for logged-in users with `no_found_rows`.
+>
+> With the filter off (the default), `WP_Query` runs on `wp_postmeta` as usual. `nf_query()->wp_query()` returns a real `WP_Query` either way ([[Query Builder]]).
 
 Existing theme code gets NF's speed without changes: the same compiler that powers [[Query Builder]] sits behind `WP_Query`.
 
