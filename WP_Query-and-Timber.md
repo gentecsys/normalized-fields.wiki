@@ -9,9 +9,12 @@
 > When it's on:
 > - ✅ **Full short-circuit:** a query NF can answer completely (one post type, NF field conditions and ordering, paging) is answered from NF's tables; `found_posts` and `max_num_pages` work as in core.
 > - ✅ **Mixed queries:** when NF fields are combined with conditions NF doesn't own, NF resolves its own conditions to post IDs and hands core a `post__in` list. Core never reads NF fields from `wp_postmeta`.
-> - ✅ **Large lists:** above 5,000 IDs (`nf/hybrid/id_cap`), NF starts from the smaller side, or pages its own sorted list, with the same statuses core would return for the current user.
+> - ✅ **Large lists, exact totals:** above 5,000 IDs (`nf/hybrid/id_cap`), NF reads its matching IDs (in its own order, in chunks) and core reads its IDs once, and the two lists are intersected in PHP. `found_posts`, `max_num_pages` and every page are exact for every visitor and every order, with the same statuses core would return for the current user. Results are cached in the object cache until posts, terms or NF's data change. Each side may contribute up to 500,000 IDs (`nf/hybrid/set_max`); above that the query fails closed.
+> - ✅ **Bounded load from anonymous visitors:** uncached intersections from logged-out requests (cron included) share 2 slots (`nf/hybrid/cold_slots`). When every slot is busy, the list comes back empty with `no-cache` headers and `Retry-After: 1`, and `nf/hybrid/busy` fires. Logged-in users and WP-CLI are never limited.
+> - ✅ **Core conditions NF answers itself:** `date_query`, `post__in`, `post__not_in` and author lists no longer force a mixed query; NF answers them from its pivot. `tax_query` is not answered by NF yet.
+> - ✅ **Several post types or `'any'`:** a meta key is treated as an NF field when it is one on any post type the query can reach, so it never falls through to `wp_postmeta`.
 > - ✅ **No wrong rows:** when NF can't answer exactly, the query returns no rows. `nf/hybrid/failed` fires, and with `WP_DEBUG` a `_doing_it_wrong` notice gives the reason.
-> - 🚧 Not available yet: queries over several post types or `'any'`, the single-join mode, the batched loader and Timber integration. A mixed query where both sides exceed the cap is answered only for logged-in users with `no_found_rows`.
+> - 🚧 Not available yet: the single-join mode, the batched loader and Timber integration.
 >
 > With the filter off (the default), `WP_Query` runs on `wp_postmeta` as usual. `nf_query()->wp_query()` returns a real `WP_Query` either way ([[Query Builder]]).
 
