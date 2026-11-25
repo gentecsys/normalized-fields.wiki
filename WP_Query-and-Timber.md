@@ -14,7 +14,7 @@
 > - ✅ **Core conditions NF answers itself:** `date_query`, `post__in`, `post__not_in` and author lists no longer force a mixed query; NF answers them from its pivot. `tax_query` is not answered by NF yet.
 > - ✅ **Several post types or `'any'`:** a meta key is treated as an NF field when it is one on any post type the query can reach, so it never falls through to `wp_postmeta`.
 > - ✅ **No wrong rows:** when NF can't answer exactly, the query returns no rows. `nf/hybrid/failed` fires, and with `WP_DEBUG` a `_doing_it_wrong` notice gives the reason.
-> - 🚧 Not available yet: the single-join mode, the batched loader and Timber integration.
+> - 🚧 Not available yet: the single-join mode, the batched loader and Timber integration. Conditions and `meta_value_num` ordering on number fields with decimals are not translated yet: with the filter on, such a query returns no rows and `nf/hybrid/failed` gives the reason "unsupported NF condition".
 >
 > With the filter off (the default), `WP_Query` runs on `wp_postmeta` as usual. `nf_query()->wp_query()` returns a real `WP_Query` either way ([[Query Builder]]).
 
