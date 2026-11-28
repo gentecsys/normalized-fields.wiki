@@ -22,6 +22,7 @@ What NF can do on `main` today. NF is under active development and is **not read
 | Core meta API interception (opt-in filter until standalone mode) | [[PHP API]] |
 | Query compiler and planner: pivot tier, typed-table probes, same-row conditions, bitmasks, selectivity ordering, deferred joins | [[Query Builder#how-queries-compile]] |
 | `nf_query()` builder: `where`, `whereBetween`, `whereAny/All/None`, `whereRelated`, `whereRow`, `search`, `tax`, sorting, paging, cursors, `chunk()`, `posts()`, `terms()`, `users()`, `values()`, `wp_query()`, `count()`, `toSql()`, `explain()` | [[Query Builder]] |
+| Batch field loading per result set, Series row batches, N+1 detector (`nf/debug/n_plus_one`); used by `get_field()` from standalone mode | [[WP_Query and Timber#loading-without-n1]] |
 | `WP_Query` on NF fields: full short-circuit and mixed queries through `post__in` (opt-in filter, experimental) | [[WP_Query and Timber]] |
 
 ## Known limits today
@@ -31,6 +32,7 @@ What NF can do on `main` today. NF is under active development and is **not read
 - `nf_query()` returns results only for types that have a **pivot set**. Logged-out queries aren't guarded yet: always set a `limit()`. See [[Query Builder#limits-today]].
 - There is **no admin UI** yet. Everything runs through WP-CLI and ACF's admin (bridge mode).
 - **Flexible content is not supported**, by design. The scan reports such fields, and their collection is not ported.
+- `nf_with` loads only `thumbnail` today; field paths wait for standalone mode.
 - Series and Group raw meta keys (`rows_0_name`) are not intercepted by the meta API yet.
 
 ## Supported environments (tested in CI)

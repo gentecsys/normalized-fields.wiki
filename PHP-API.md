@@ -11,6 +11,7 @@ NF has two PHP surfaces:
 | --- | --- | --- |
 | `nf_db()` | ✅ | The backend adapter for NF tables |
 | `nf_register_row_sorter( $name, $args )` | ✅ | Register a custom Series row sorter ([[Repeater Sorting]]) |
+| `nf_with( $post_ids, $paths )` | ⚠️ Partial | Eager-load fields for a list of posts, also as the `nf_with` argument of `WP_Query` / `get_posts()`. Today only `thumbnail` works; field paths such as `venue` or `artists.photo` load once standalone mode lands ([[WP_Query and Timber#loading-without-n1]]) |
 | `nf_query( $type )` | ✅ | The query builder ([[Query Builder]]): `nf_query( 'event' )`, `nf_query( 'term:genre' )`, `nf_query( 'user' )` |
 | `nf_options( $page )` | 🚧 Not scheduled yet | Read an options page: `nf_options( 'site-settings' )->get( 'banner' )` |
 | `nf_register_bindable_attributes( $block, $attrs )` | 🚧 Not available yet | Make a custom block's attributes bindable to NF fields ([[REST API and Blocks]]) |

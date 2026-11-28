@@ -92,7 +92,9 @@ Each rule is a differential test: same IDs, order, `found_posts` and `max_num_pa
 
 NF loads a field **for the whole result set** the first time any item touches it. This works in native loops, `get_posts()` and Timber collections. Values are plain arrays and objects, exactly what ACF returns (no proxies), so `is_array()`, `count()`, `json_encode()` and Twig's `|length` all work.
 
-In debug mode (or with Query Monitor), NF logs fields fetched one object at a time more than five times in a request, with the template line and the fix.
+In debug mode (or with Query Monitor), NF fires `nf/debug/n_plus_one` for a field fetched one object at a time more than five times in a request, with the calling file and line ([[Hooks Reference]]).
+
+**Status:** the batch loader, Series row batches, the N+1 detector and `nf_with` are on `main`. ACF's `get_field()` reads through them only in standalone mode (not available yet); until then `nf_with` primes featured images (`thumbnail`) only.
 
 ## Timber
 

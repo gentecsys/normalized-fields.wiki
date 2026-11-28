@@ -21,6 +21,7 @@ NF's own hooks use the `nf/` namespace, like ACF's `acf/`. ACF's hooks are cover
 | `nf/hybrid/failed` | `string $reason`, `WP_Query $query` | A `WP_Query` on NF fields returned no rows because NF couldn't answer it exactly ([[WP_Query and Timber]]) |
 | `nf/hybrid/busy` | `WP_Query $query` | An anonymous mixed query found every cold-intersection slot busy and returned no rows ([[WP_Query and Timber]]) |
 | `nf/repeater/sorted` | `array $field` (`key`), `int $object_id`, `int[] $new_order` (row IDs) | Series rows were re-sorted and stored |
+| `nf/debug/n_plus_one` | `string $field_key`, `int $count`, `array $caller` (`file`, `line`) | Debug mode only: a field was read one object at a time for more than five objects outside any result set, once per field per request. Fires for NF's own reads; `get_field()` reads go through NF only in standalone mode (not available yet) |
 
 ### Filters
 
@@ -34,6 +35,7 @@ NF's own hooks use the `nf/` namespace, like ACF's `acf/`. ACF's hooks are cover
 | `nf/hybrid/cold_slots` | `int` | `2` | Uncached intersections that anonymous requests may run at once (1–16) |
 | `nf/hybrid/busy_headers` | `array $headers`, plus `WP_Query $query` | no-cache headers + `Retry-After: 1` | Headers sent when a busy slot empties a list |
 | `nf/jobs/budget` | `int` seconds | `15` | Time budget per job slice |
+| `nf/debug/enabled` | `bool` | `WP_DEBUG` on, or Query Monitor active | Turn the N+1 detector on or off |
 | `nf/repeater/sort_rows` | `array $rows`, plus `array $field`, `int $object_id`, `array $sort` | sorted rows | Change or replace any Series sort |
 
 ## Examples
