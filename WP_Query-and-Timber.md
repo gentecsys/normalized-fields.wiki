@@ -14,7 +14,7 @@
 > - ✅ **Core conditions NF answers itself:** `date_query`, `post__in`, `post__not_in` and author lists no longer force a mixed query; NF answers them from its pivot. `tax_query` is not answered by NF yet.
 > - ✅ **Several post types or `'any'`:** a meta key is treated as an NF field when it is one on any post type the query can reach, so it never falls through to `wp_postmeta`.
 > - ✅ **No wrong rows:** when NF can't answer exactly, the query returns no rows. `nf/hybrid/failed` fires, and with `WP_DEBUG` a `_doing_it_wrong` notice gives the reason.
-> - 🚧 Not available yet: the single-join mode, the batched loader and Timber integration. Conditions and `meta_value_num` ordering on number fields with decimals are not translated yet: with the filter on, such a query returns no rows and `nf/hybrid/failed` gives the reason "unsupported NF condition".
+> - 🚧 Not available yet: the single-join mode and the batched loader. Timber has its own section below. Conditions and `meta_value_num` ordering on number fields with decimals are not translated yet: with the filter on, such a query returns no rows and `nf/hybrid/failed` gives the reason "unsupported NF condition".
 >
 > With the filter off (the default), `WP_Query` runs on `wp_postmeta` as usual. `nf_query()->wp_query()` returns a real `WP_Query` either way ([[Query Builder]]).
 
@@ -98,18 +98,24 @@ In debug mode (or with Query Monitor), NF fires `nf/debug/n_plus_one` for a fiel
 
 ## Timber
 
-Timber 2 only loads its ACF integration when the `ACF` class exists, so in standalone mode NF registers its own integration through `timber/integrations`:
+NF supports **Timber 2.x only**. Timber 1.x is not supported.
 
-| Timber | NF |
-| --- | --- |
-| `post.meta('x')`, `term.meta()`, `user.meta()` | Returns `get_field()` output, honouring `format_value` |
-| `post.meta()` with no name | All fields, like `get_fields()` |
-| `transform_value` | Image → `Timber\Image`, post object / relationship → `Timber\Post`, taxonomy → `Timber\Term`, user → `Timber\User`, dates → date objects, built in one batch |
-| `post.raw_meta('x')` | ACF's raw format |
-| `for item in post.meta('sessions')` | Plain arrays, nested Series stay nested |
-| `Timber::get_posts()`, `PostQuery` | Go through `WP_Query`, so translation and batched loading apply |
-| ACF Blocks rendered with `Timber::render()` | `block`, `fields` and `is_preview` passed the same way |
-| Timber 1.x | Legacy `timber_*_get_meta_field` filters, behind a setting |
+CI tests every change against the newest Timber 2 release on PHP 8.3 and 8.4, and against Timber 2.3.x on PHP 8.1 (Timber 2.4 and later need PHP 8.2).
+
+With ACF active (bridge mode), Timber's own ACF integration serves `post.meta()` as usual. In standalone mode (ACF deactivated, not available yet), NF registers its own integration through `timber/integrations` and switches off Timber's ACF integration, so values are never formatted twice. Its output matches Timber's ACF integration:
+
+| Timber | NF | Status |
+| --- | --- | --- |
+| `post.meta('x')`, `term.meta('x')`, `user.meta('x')` | `get_field()` output, honouring `format_value` | ✅ |
+| `transform_value` (per call or the `timber/meta/transform_value` filter) | Image → `Timber\Image`, file → `Timber\Attachment`, gallery, post object and relationship → `Timber\Post` or a collection, taxonomy → `Timber\Term`(s), user → `Timber\User`(s), date and date-time pickers → `DateTimeImmutable` in the site's timezone. Applies inside Series rows too; empty values are `false` | ✅ |
+| Field objects (`timber/post/meta_object_field`) | `get_field_object()` | ✅ |
+| Setting term meta through Timber | Written through NF | ✅ |
+| Comment meta | Raw, as with Timber's ACF integration | ✅ |
+| `Timber::get_posts()`, `PostQuery` | Go through `WP_Query`, so translation applies when the `nf/query/short_circuit` filter is on | ✅ |
+| Batched loading of transformed values | One query per value today | 🚧 Not available yet |
+| ACF Blocks rendered with `Timber::render()` | | 🚧 Not available yet |
+
+**Render comparison:** CI renders Twig templates with ACF and with NF and compares the HTML, on all three Timber and PHP combinations. That covers starter-style templates and the views of the [Timber starter theme](https://github.com/timber/starter-theme); real-world themes are next.
 
 ```twig
 {# single-event.twig: unchanged #}
@@ -122,7 +128,7 @@ Timber 2 only loads its ACF integration when the `ACF` class exists, so in stand
 </ul>
 ```
 
-Per-call sort without touching the stored order:
+Per-call sort without touching the stored order (🚧 not available yet, see [[Repeater Sorting]]):
 
 ```twig
 {% for s in post.meta('sessions', { sort: 'post_date:speaker', order: 'desc' }) %}…{% endfor %}
