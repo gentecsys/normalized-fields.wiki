@@ -29,7 +29,7 @@ bin/            install-wp-tests.sh, install-scf.sh, build-release.sh
 
 ## Conventions
 
-- PHP 8.1+, `declare(strict_types=1)`, one class per file, PSR-4 under `NF\` in `src/`.
+- PHP 8.2+, `declare(strict_types=1)`, one class per file, PSR-4 under `NF\` in `src/`.
 - Internals are classes; **the developer-facing API is plain functions** (`nf_*` and the ACF proxy), each guarded by `function_exists()`.
 - WordPress Coding Standards (PHPCS `WordPress`), PHPStan level 6.
 - NF tables are read and written **only** through `nf_db()`, never `$wpdb`. No joins between NF and core tables.
@@ -90,7 +90,7 @@ CI uses SCF only; ACF PRO runs locally with the developer's own licence.
 | Job | Covers |
 | --- | --- |
 | PHPCS + PHPStan | Coding standards, static analysis |
-| PHPUnit | PHP 8.1–8.4, WordPress 7.0, 7.1 and nightly, MySQL 5.7 / 8.0 and MariaDB 10.4 / 10.11 (paired so each is covered at least twice) |
+| PHPUnit | PHP 8.2–8.4, WordPress 7.0, 7.1 and nightly, MySQL 5.7 / 8.0 and MariaDB 10.4 / 10.11 (paired so each is covered at least twice) |
 | Differential baseline | ACF vs ACF and SCF on the bench dataset |
 | Spike benchmark | 10k posts, ACF meta vs NF pivot |
 | Release zip | Ships `vendor/` and no dev files |

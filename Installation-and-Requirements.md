@@ -8,7 +8,7 @@
 | | Minimum |
 | --- | --- |
 | WordPress | 7.0 |
-| PHP | 8.1 (8.1–8.4 tested) |
+| PHP | 8.2 (8.2–8.4 tested) |
 | Database | MySQL 5.7+ or MariaDB 10.4+, InnoDB, utf8mb4 |
 | Object cache | Not required; used when present |
 | WP-CLI | Not required for normal use. Recommended for porting and large jobs |

@@ -100,7 +100,7 @@ In debug mode (or with Query Monitor), NF fires `nf/debug/n_plus_one` for a fiel
 
 NF supports **Timber 2.x only**. Timber 1.x is not supported.
 
-CI tests every change against the newest Timber 2 release on PHP 8.3 and 8.4, and against Timber 2.3.x on PHP 8.1 (Timber 2.4 and later need PHP 8.2).
+CI tests every change against the newest Timber 2 release on PHP 8.2, 8.3 and 8.4.
 
 With ACF active (bridge mode), Timber's own ACF integration serves `post.meta()` as usual. In standalone mode (ACF deactivated, not available yet), NF registers its own integration through `timber/integrations` and switches off Timber's ACF integration, so values are never formatted twice. Its output matches Timber's ACF integration:
 
@@ -115,7 +115,7 @@ With ACF active (bridge mode), Timber's own ACF integration serves `post.meta()`
 | Batched loading of transformed values | One query per value today | 🚧 Not available yet |
 | ACF Blocks rendered with `Timber::render()` | | 🚧 Not available yet |
 
-**Render comparison:** CI renders Twig templates with ACF and with NF and compares the HTML, on all three Timber and PHP combinations. That covers starter-style templates and the views of the [Timber starter theme](https://github.com/timber/starter-theme); real-world themes are next.
+**Render comparison:** CI renders Twig templates with ACF and with NF and compares the HTML, on all three PHP versions. That covers starter-style templates and the views of the [Timber starter theme](https://github.com/timber/starter-theme); real-world themes are next.
 
 ```twig
 {# single-event.twig: unchanged #}

@@ -37,7 +37,7 @@ What NF can do on `main` today. NF is under active development and is **not read
 
 ## Supported environments (tested in CI)
 
-- PHP 8.1, 8.2, 8.3, 8.4
+- PHP 8.2, 8.3, 8.4
 - WordPress 7.0 and later
 - MySQL 5.7, 8.0; MariaDB 10.4, 10.11
 - ACF PRO and Secure Custom Fields (SCF) as migration sources
