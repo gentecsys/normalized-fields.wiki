@@ -19,7 +19,7 @@ NF's own hooks use the `nf/` namespace, like ACF's `acf/`. ACF's hooks are cover
 | `nf/jobs/done` | `string $job_id` | A job finished |
 | `nf/jobs/failed` | `string $job_id`, `string $error` | A job failed 3 times in a row and stopped |
 | `nf/hybrid/failed` | `string $reason`, `WP_Query $query` | A `WP_Query` on NF fields returned no rows because NF couldn't answer it exactly ([[WP_Query and Timber]]) |
-| `nf/hybrid/busy` | `WP_Query $query` | An anonymous mixed query found every cold-intersection slot busy and returned no rows ([[WP_Query and Timber]]) |
+| `nf/hybrid/busy` | `WP_Query $query` | An anonymous large mixed query waited for a slot, found none and runs without one ([[WP_Query and Timber]]) |
 | `nf/repeater/sorted` | `array $field` (`key`), `int $object_id`, `int[] $new_order` (row IDs) | Series rows were re-sorted and stored |
 | `nf/debug/n_plus_one` | `string $field_key`, `int $count`, `array $caller` (`file`, `line`) | Debug mode only: a field was read one object at a time for more than five objects outside any result set, once per field per request. Fires for NF's own reads; `get_field()` reads go through NF only in standalone mode (not available yet) |
 
@@ -30,10 +30,10 @@ NF's own hooks use the `nf/` namespace, like ACF's `acf/`. ACF's hooks are cover
 | `nf/meta/intercept` | `bool` | `false` | Answer the core meta API for NF fields. Will become the default in standalone mode (not available yet) |
 | `nf/query/short_circuit` | `bool` | `false` | Let NF answer `WP_Query` calls on its fields. Read on `plugins_loaded`: add it from a must-use plugin ([[WP_Query and Timber]]) |
 | `nf/hybrid/id_cap` | `int` | `5000` | Most IDs NF hands core as `post__in` for a mixed query before switching to its large-list paths |
-| `nf/hybrid/set_max` | `int` | `500000` | Most IDs either side (NF or core) may contribute to an intersection; above it the query fails closed |
+| `nf/hybrid/set_max` | `int` | `5000000` | Most IDs NF may contribute to a large mixed query; above it the query fails closed. When core's whole side must be read instead, the default is `500000` |
 | `nf/hybrid/chunk` | `int` | `20000` | Rows per read of NF's ID list (at most 50,000) |
 | `nf/hybrid/cold_slots` | `int` | `2` | Uncached intersections that anonymous requests may run at once (1–16) |
-| `nf/hybrid/busy_headers` | `array $headers`, plus `WP_Query $query` | no-cache headers + `Retry-After: 1` | Headers sent when a busy slot empties a list |
+| `nf/hybrid/cold_wait` | `float` | `2` | Seconds one request may wait in all for a slot (0–10) |
 | `nf/jobs/budget` | `int` seconds | `15` | Time budget per job slice |
 | `nf/debug/enabled` | `bool` | `WP_DEBUG` on, or Query Monitor active | Turn the N+1 detector on or off |
 | `nf/repeater/sort_rows` | `array $rows`, plus `array $field`, `int $object_id`, `array $sort` | sorted rows | Change or replace any Series sort |
